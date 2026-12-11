@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>MessMate Store</title>
+<meta name="claude:search" content="MessMate Store is a dark, Play Store style download page for the MessMate mess management app, with screenshots, feature list, app info and a Download button for the Android APK. Also known as MessMate app download page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#1b1d20;--text:#eaf0f6;--muted:#97a3b2;--line:rgba(255,255,255,.1);--accent:#7fcaa6;--g:rgba(255,255,255,.06);--g2:rgba(255,255,255,.13);--gs:0 4px 16px rgba(0,0,0,.22);--gi:inset 0 1px 0 rgba(255,255,255,.1);color-scheme:dark;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.65 "Hind Siliguri",Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle 320px at 10% 8%,rgba(255,255,255,.06),transparent 72%),radial-gradient(circle 360px at 92% 40%,rgba(255,255,255,.05),transparent 72%),linear-gradient(180deg,#222427,#17181b)}
+button{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:12px 20px 28px}
+.glass{-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);background:var(--g);border:1px solid var(--g2);box-shadow:var(--gs),var(--gi)}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;margin:6px 0 26px;font-weight:600;font-size:16px}
+.bar img{width:26px;height:26px;border-radius:8px}
+.hero{display:flex;gap:22px;align-items:center}
+.icon{width:116px;height:116px;border-radius:26px;flex:none;border:1px solid rgba(255,255,255,.16);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+h1{font:600 30px/1.2 "Hind Siliguri",Roboto,sans-serif;margin:0 0 2px}
+.dev{color:var(--accent);font-weight:500;font-size:15px}
+.meta{color:var(--muted);font-size:14px}
+.stats{display:flex;margin:26px 0 0;border-radius:18px;padding:12px 2px;overflow-x:auto}
+.stat{flex:1;min-width:96px;text-align:center;padding:0 12px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:16px;font-weight:600}
+.stat span{color:var(--muted);font-size:12.5px}
+.actions{margin:22px 0 0}
+.dl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:13px 24px;color:#fff;-webkit-text-fill-color:#fff;font-weight:600;font-size:16px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06) 60%,rgba(255,255,255,.1));-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:0 4px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s}
+@media (hover:hover){.dl:hover{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.09) 60%,rgba(255,255,255,.14))}}
+.dl:active{transform:scale(.985)}
+.dl svg{width:20px;height:20px}
+.note{color:var(--muted);font-size:12.5px;margin-top:10px;text-align:center}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 12px;margin:28px 0 4px}
+.shot{flex:none;width:200px;aspect-ratio:9/16;border-radius:16px;scroll-snap-align:start;overflow:hidden;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);cursor:zoom-in;background:#14201d}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+section{margin-top:34px}
+h2{font:600 19px/1.3 "Hind Siliguri",Roboto,sans-serif;margin:0 0 12px}
+.about{max-width:700px;margin:0}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tag{border-radius:999px;padding:3px 14px;font-size:13.5px;box-shadow:var(--gi)}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.feat{border-radius:18px;padding:14px 16px}
+.feat b{display:block;font-weight:600;margin-bottom:2px}
+.feat span{color:var(--muted);font-size:14px}
+.panel{border-radius:18px;padding:16px 20px;max-width:700px}
+dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:10px 16px}
+dt{color:var(--muted)}
+dd{margin:0;word-break:break-word}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+#lb{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;background:rgba(14,15,17,.9);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+#lb.on{display:flex}
+.lbbar{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 8px;color:var(--muted)}
+.lbbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--g);border:1px solid var(--g2);box-shadow:var(--gi);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.lbbtn svg{width:18px;height:18px}
+.track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:8px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.slide .shot{cursor:default;width:min(86vw,calc((100vh - 150px)*.5625),420px);border-radius:20px;pointer-events:none}
+.nav{position:absolute;top:50%;transform:translateY(-50%);display:none}
+.nav.l{left:16px}.nav.r{right:16px}
+@media (hover:hover) and (min-width:700px){.nav{display:grid}}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);padding:12px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;z-index:30;text-align:center;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);background:rgba(50,53,58,.8);border:1px solid var(--g2);box-shadow:var(--gs),var(--gi)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:600px){.hero{gap:16px}.icon{width:76px;height:76px;border-radius:18px}h1{font-size:23px}.shot{width:160px}dl{grid-template-columns:112px 1fr}}
+@media (prefers-reduced-motion:reduce){#toast,.dl{transition:none}}
+@media (prefers-reduced-transparency:reduce){.glass,#toast,.lbbtn,.dl{-webkit-backdrop-filter:none;backdrop-filter:none;background:#262a2f}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="bar glass"><img src="assets/icon.png" alt="">MessMate Store</div>
+
+  <div class="hero">
+    <img class="icon" src="assets/icon.png" alt="MessMate অ্যাপ আইকন">
+    <div>
+      <h1>MessMate</h1>
+      <div class="dev">মেস ম্যানেজমেন্ট অ্যাপ</div>
+      <div class="meta">মিল · বাজার · বিল · মেসেজ</div>
+    </div>
+  </div>
+
+  <div class="stats glass">
+    <div class="stat"><b>2.0.16</b><span>ভার্সন</span></div>
+    <div class="stat"><b>3.2 MB</b><span>সাইজ</span></div>
+    <div class="stat"><b>8.0+</b><span>অ্যান্ড্রয়েড</span></div>
+    <div class="stat"><b>APK</b><span>ফাইল ধরন</span></div>
+  </div>
+
+  <div class="actions">
+    <button class="dl" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>ডাউনলোড</button>
+    <div class="note">APK ফাইল · 3.2 MB · অ্যান্ড্রয়েড 8.0 ও তার ওপরে</div>
+  </div>
+
+  <div class="shots" aria-label="স্ক্রিনশট" tabindex="0">
+    <div class="shot"><img src="assets/home.jpg" alt="হোম স্ক্রিন: পুরো মাসের কুইক ওভারভিউ" width="540" height="960"></div>
+    <div class="shot"><img src="assets/meal.jpg" alt="স্মার্ট ডেইলি মিল ম্যানেজমেন্ট" width="540" height="960"></div>
+    <div class="shot"><img src="assets/market.jpg" alt="স্বচ্ছ ও ফিল্টারযোগ্য বাজার হিসাব" width="540" height="960"></div>
+    <div class="shot"><img src="assets/billing.jpg" alt="অটোমেটেড মান্থ-এন্ড বিলিং" width="540" height="960"></div>
+    <div class="shot"><img src="assets/chat.jpg" alt="পার্সোনালাইজড মেস চ্যাট" width="540" height="960"></div>
+  </div>
+
+  <section>
+    <h2>অ্যাপ সম্পর্কে</h2>
+    <p class="about">MessMate দিয়ে মেসের সব হিসাব এক জায়গায় রাখুন। দৈনিক মিল চালু-বন্ধ, বাজারের খরচ, মাস শেষের বিল আর মেম্বারদের সাথে যোগাযোগ, সবই একই অ্যাপে সামলানো যায়।</p>
+    <div class="tags"><span class="tag glass">মেস ম্যানেজমেন্ট</span><span class="tag glass">মিল ও বাজার</span><span class="tag glass">বিলিং</span></div>
+  </section>
+
+  <section>
+    <h2>যা যা আছে</h2>
+    <div class="feats">
+      <div class="feat glass"><b>দৈনিক মিল</b><span>এক ট্যাপে সবার মিল চালু বা বন্ধ, নমনীয় মিল কন্ট্রোল ও রিকোয়েস্ট অনুমোদন।</span></div>
+      <div class="feat glass"><b>বাজার হিসাব</b><span>মাসিক সামারি, মেম্বারভিত্তিক ফিল্টার, পেমেন্ট ট্র্যাকিং এবং এডিট ও ডিলিট।</span></div>
+      <div class="feat glass"><b>মান্থ-এন্ড বিলিং</b><span>মিল রেট প্রিভিউ, এক ক্লিকে মাস ক্লোজিং ও রিপোর্ট শেয়ার।</span></div>
+      <div class="feat glass"><b>মেস চ্যাট</b><span>মেম্বার ও এডমিনের মধ্যে প্রাইভেট চ্যাট, মেসেজ কন্ট্রোল ও রিয়েল-টাইম নোটিফিকেশন।</span></div>
+      <div class="feat glass"><b>ক্লাউড সিঙ্ক ও ইনভাইট</b><span>ডেটা ক্লাউডে সিঙ্ক থাকে, মেস কোড দিয়ে মেম্বার যুক্ত করা যায়।</span></div>
+      <div class="feat glass"><b>বাংলা AI (বেটা)</b><span>হোম স্ক্রিন থেকেই বাংলা AI সহায়তা, বর্তমানে বেটা ভার্সনে।</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>অ্যাপ তথ্য</h2>
+    <div class="panel glass">
+      <dl>
+        <dt>অ্যাপের নাম</dt><dd>MessMate</dd>
+        <dt>ভার্সন</dt><dd>2.0.16 (বিল্ড 18)</dd>
+        <dt>প্যাকেজ</dt><dd>com.messmate.ai</dd>
+        <dt>ন্যূনতম অ্যান্ড্রয়েড</dt><dd>8.0 (API 26)</dd>
+        <dt>সাইজ</dt><dd>3.2 MB</dd>
+      </dl>
+    </div>
+    <p class="note" style="text-align:left;max-width:700px">APK ইনস্টল করতে ফোনের সেটিংসে ব্রাউজার বা ফাইল ম্যানেজারের জন্য "অজানা উৎস থেকে ইনস্টল" অনুমতি দিতে হতে পারে।</p>
+  </section>
+
+  <footer>© MessMate Store</footer>
+</main>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="স্ক্রিনশট">
+  <div class="lbbar"><span id="lbc">1 / 5</span><button class="lbbtn" id="lbx" aria-label="বন্ধ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="track" id="trk"></div>
+  <button class="lbbtn nav l" id="lbp" aria-label="আগেরটা"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lbbtn nav r" id="lbn" aria-label="পরেরটা"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+var APK_URL="MessMate.apk";
+var ZIP_B64="";
+var t=document.getElementById('toast'),tm;
+function toast(m){t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},3200)}
+function b64blob(b,type){var s=atob(b),n=s.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:type})}
+document.getElementById('dl').onclick=function(){
+  if(APK_URL){var a=document.createElement('a');a.href=APK_URL;a.download='MessMate-2.0.16.apk';document.body.appendChild(a);a.click();a.remove();toast('ডাউনলোড শুরু হয়েছে');return}
+  if(!ZIP_B64){toast('APK লিংক এখনো যুক্ত হয়নি');return}
+  (window.claude&&window.claude.use?window.claude.use('downloads'):Promise.resolve(null)).then(function(d){
+    if(!d){toast('এই ভিউতে ডাউনলোড চালু নেই');return}
+    return d.save({filename:'MessMate-2.0.16-apk.zip',data:b64blob(ZIP_B64,'application/zip')}).then(function(){toast('ফাইল সেভ হয়েছে। জিপ খুলে APK ইনস্টল করুন')},function(e){if(e&&e.code!=='declined')toast('ডাউনলোড করা যায়নি')})
+  }).catch(function(){toast('ডাউনলোড করা যায়নি')});
+};
+var shots=[].slice.call(document.querySelectorAll('.shots .shot')),lb=document.getElementById('lb'),trk=document.getElementById('trk'),lbc=document.getElementById('lbc'),cur=0,built=false;
+function build(){if(built)return;built=true;shots.forEach(function(sh){var d=document.createElement('div');d.className='slide';var c=sh.cloneNode(true);c.removeAttribute('tabindex');c.removeAttribute('role');d.appendChild(c);trk.appendChild(d)})}
+function upd(){cur=Math.max(0,Math.min(shots.length-1,Math.round(trk.scrollLeft/trk.clientWidth)));lbc.textContent=(cur+1)+' / '+shots.length}
+function go(i){i=Math.max(0,Math.min(shots.length-1,i));trk.scrollTo({left:i*trk.clientWidth,behavior:'smooth'})}
+function openLb(i){build();lb.classList.add('on');document.body.style.overflow='hidden';trk.scrollLeft=i*trk.clientWidth;upd();document.getElementById('lbx').focus()}
+function closeLb(){lb.classList.remove('on');document.body.style.overflow=''}
+shots.forEach(function(sh,i){sh.setAttribute('role','button');sh.setAttribute('tabindex','0');sh.setAttribute('aria-label','স্ক্রিনশট '+(i+1)+' খুলুন');sh.onclick=function(){openLb(i)};sh.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(i)}}});
+trk.addEventListener('scroll',upd,{passive:true});
+trk.onclick=function(e){if(e.target.classList.contains('slide')||e.target===trk)closeLb()};
+document.getElementById('lbx').onclick=closeLb;
+document.getElementById('lbp').onclick=function(){go(cur-1)};
+document.getElementById('lbn').onclick=function(){go(cur+1)};
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+</script>
+</body>
+</html>
