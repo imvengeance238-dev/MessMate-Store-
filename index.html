@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>MessMate Store</title>
-<meta name="claude:search" content="MessMate Store is a dark, Play Store style download page for the MessMate mess management app, with screenshots, feature list, app info and a Download button for the Android APK. Also known as MessMate app download page.">
+<title>MessMate Store — অফিসিয়াল APK ডাউনলোড</title>
+<meta name="description" content="MessMate মেস ম্যানেজমেন্ট অ্যাপের সর্বশেষ অ্যান্ড্রয়েড APK ডাউনলোড করুন।">
+<link rel="icon" href="icon.png" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
 <style>
 :root{--bg:#1b1d20;--text:#eaf0f6;--muted:#97a3b2;--line:rgba(255,255,255,.1);--accent:#7fcaa6;--g:rgba(255,255,255,.06);--g2:rgba(255,255,255,.13);--gs:0 4px 16px rgba(0,0,0,.22);--gi:inset 0 1px 0 rgba(255,255,255,.1);color-scheme:dark;padding-top:env(safe-area-inset-top,0px)}
@@ -18,8 +19,10 @@ button:focus:not(:focus-visible){outline:none}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
 .wrap{max-width:860px;margin:0 auto;padding:12px 20px 28px}
 .glass{-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);background:var(--g);border:1px solid var(--g2);box-shadow:var(--gs),var(--gi)}
-.bar{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;margin:6px 0 26px;font-weight:600;font-size:16px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-radius:999px;margin:6px 0 26px;font-weight:600;font-size:16px}
+.bar-l{display:flex;align-items:center;gap:10px}
 .bar img{width:26px;height:26px;border-radius:8px}
+.live-pill{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;color:var(--accent);background:rgba(127,202,166,.12);border:1px solid rgba(127,202,166,.28)}
 .hero{display:flex;gap:22px;align-items:center}
 .icon{width:116px;height:116px;border-radius:26px;flex:none;border:1px solid rgba(255,255,255,.16);box-shadow:0 4px 14px rgba(0,0,0,.35)}
 h1{font:600 30px/1.2 "Hind Siliguri",Roboto,sans-serif;margin:0 0 2px}
@@ -49,6 +52,11 @@ h2{font:600 19px/1.3 "Hind Siliguri",Roboto,sans-serif;margin:0 0 12px}
 .feat b{display:block;font-weight:600;margin-bottom:2px}
 .feat span{color:var(--muted);font-size:14px}
 .panel{border-radius:18px;padding:16px 20px;max-width:700px}
+.wn-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.wn-ver{font-weight:600;color:var(--accent);font-size:14px}
+.wn-date{color:var(--muted);font-size:12.5px}
+.wn-list{margin:0;padding-left:18px;color:var(--text);font-size:14.2px}
+.wn-list li{margin-bottom:5px}
 dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:10px 16px}
 dt{color:var(--muted)}
 dd{margin:0;word-break:break-word}
@@ -74,10 +82,13 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
 </head>
 <body>
 <main class="wrap">
-  <div class="bar glass"><img src="assets/icon.png" alt="">MessMate Store</div>
+  <div class="bar glass">
+    <div class="bar-l"><img src="icon.png" alt="">MessMate Store</div>
+    <span class="live-pill" id="live-pill">অটো সিঙ্ক</span>
+  </div>
 
   <div class="hero">
-    <img class="icon" src="assets/icon.png" alt="MessMate অ্যাপ আইকন">
+    <img class="icon" src="icon.png" alt="MessMate অ্যাপ আইকন">
     <div>
       <h1>MessMate</h1>
       <div class="dev">মেস ম্যানেজমেন্ট অ্যাপ</div>
@@ -86,23 +97,38 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
   </div>
 
   <div class="stats glass">
-    <div class="stat"><b>2.0.16</b><span>ভার্সন</span></div>
-    <div class="stat"><b>3.2 MB</b><span>সাইজ</span></div>
+    <div class="stat"><b id="stat-ver">2.0.16</b><span>ভার্সন</span></div>
+    <div class="stat"><b id="stat-size">3.2 MB</b><span>সাইজ</span></div>
     <div class="stat"><b>8.0+</b><span>অ্যান্ড্রয়েড</span></div>
     <div class="stat"><b>APK</b><span>ফাইল ধরন</span></div>
   </div>
 
   <div class="actions">
-    <button class="dl" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>ডাউনলোড</button>
-    <div class="note">APK ফাইল · 3.2 MB · অ্যান্ড্রয়েড 8.0 ও তার ওপরে</div>
+    <button class="dl" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span id="dl-label">ডাউনলোড (v2.0.16)</span></button>
+    <div class="note" id="dl-note">APK ফাইল · 3.2 MB · অ্যান্ড্রয়েড 8.0 ও তার ওপরে · GitHub রিলিজ থেকে সরাসরি</div>
   </div>
 
+  <section id="wn-section">
+    <h2>নতুন কী আছে</h2>
+    <div class="panel glass">
+      <div class="wn-head">
+        <span class="wn-ver" id="wn-ver">ভার্সন 2.0.16</span>
+        <span class="wn-date" id="wn-date">সর্বশেষ রিলিজ</span>
+      </div>
+      <ul class="wn-list" id="wn-list">
+        <li>রিসেন্ট টাস্ক থেকে অ্যাপে ফিরলেও স্মুথ লিকুইড গ্লাস ওপেনিং ট্রানজিশন</li>
+        <li>অফলাইনে থাকলেও সেশন অটুট থাকবে এবং এডিট করতে চাইলে ইন্টারনেট নোটিফিকেশন দেখাবে</li>
+        <li>আরও শক্তিশালী ইলাস্টিক টাচ ফিজিক্স ও ওয়েব-স্টাইল লগইন অ্যানিমেশন</li>
+      </ul>
+    </div>
+  </section>
+
   <div class="shots" aria-label="স্ক্রিনশট" tabindex="0">
-    <div class="shot"><img src="assets/home.jpg" alt="হোম স্ক্রিন: পুরো মাসের কুইক ওভারভিউ" width="540" height="960"></div>
-    <div class="shot"><img src="assets/meal.jpg" alt="স্মার্ট ডেইলি মিল ম্যানেজমেন্ট" width="540" height="960"></div>
-    <div class="shot"><img src="assets/market.jpg" alt="স্বচ্ছ ও ফিল্টারযোগ্য বাজার হিসাব" width="540" height="960"></div>
-    <div class="shot"><img src="assets/billing.jpg" alt="অটোমেটেড মান্থ-এন্ড বিলিং" width="540" height="960"></div>
-    <div class="shot"><img src="assets/chat.jpg" alt="পার্সোনালাইজড মেস চ্যাট" width="540" height="960"></div>
+    <div class="shot"><img src="home.jpg" alt="হোম স্ক্রিন: পুরো মাসের কুইক ওভারভিউ" width="540" height="960"></div>
+    <div class="shot"><img src="meal.jpg" alt="স্মার্ট ডেইলি মিল ম্যানেজমেন্ট" width="540" height="960"></div>
+    <div class="shot"><img src="market.jpg" alt="স্বচ্ছ ও ফিল্টারযোগ্য বাজার হিসাব" width="540" height="960"></div>
+    <div class="shot"><img src="billing.jpg" alt="অটোমেটেড মান্থ-এন্ড বিলিং" width="540" height="960"></div>
+    <div class="shot"><img src="chat.jpg" alt="পার্সোনালাইজড মেস চ্যাট" width="540" height="960"></div>
   </div>
 
   <section>
@@ -128,16 +154,17 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
     <div class="panel glass">
       <dl>
         <dt>অ্যাপের নাম</dt><dd>MessMate</dd>
-        <dt>ভার্সন</dt><dd>2.0.16 (বিল্ড 18)</dd>
+        <dt>সর্বশেষ ভার্সন</dt><dd id="info-ver">2.0.16</dd>
         <dt>প্যাকেজ</dt><dd>com.messmate.ai</dd>
         <dt>ন্যূনতম অ্যান্ড্রয়েড</dt><dd>8.0 (API 26)</dd>
-        <dt>সাইজ</dt><dd>3.2 MB</dd>
+        <dt>সাইজ</dt><dd id="info-size">3.2 MB</dd>
+        <dt>রিলিজ সোর্স</dt><dd>GitHub Releases (অটো আপডেট)</dd>
       </dl>
     </div>
     <p class="note" style="text-align:left;max-width:700px">APK ইনস্টল করতে ফোনের সেটিংসে ব্রাউজার বা ফাইল ম্যানেজারের জন্য "অজানা উৎস থেকে ইনস্টল" অনুমতি দিতে হতে পারে।</p>
   </section>
 
-  <footer>© MessMate Store</footer>
+  <footer>© MessMate Store · সর্বশেষ রিলিজ স্বয়ংক্রিয়ভাবে সিঙ্ক হয়</footer>
 </main>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="স্ক্রিনশট">
@@ -148,19 +175,105 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-var APK_URL="MessMate.apk";
-var ZIP_B64="";
+var GITHUB_REPO="imvengeance238-dev/MessMet-";
+var RELEASE_API="https://api.github.com/repos/"+GITHUB_REPO+"/releases/latest";
+var APK_URL="https://github.com/"+GITHUB_REPO+"/releases/latest/download/app-release.apk";
+var CURRENT_VER="2.0.16";
+var CACHE_KEY="messmate_store_release_v1";
+
 var t=document.getElementById('toast'),tm;
 function toast(m){t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},3200)}
-function b64blob(b,type){var s=atob(b),n=s.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:type})}
+
+function parseReleaseNotes(body){
+  if(!body)return [];
+  var lines=body.split(/\r?\n/),out=[],inHighlights=false;
+  for(var i=0;i<lines.length;i++){
+    var raw=lines[i].trim();
+    if(!raw)continue;
+    if(/^#{1,4}\s*Highlights/i.test(raw)){inHighlights=true;continue}
+    if(/^#{1,4}\s*What's Changed/i.test(raw))break;
+    if(/^(Signed release APK|[-*]\s*\*\*(Direct download|APK SHA-256|Signing cert)|Full Changelog)/i.test(raw))break;
+    if(inHighlights||/^[•\-*]/.test(raw)){
+      var clean=raw.replace(/^[•\-*]\s*/,'').trim();
+      if(clean)out.push(clean);
+    }
+    if(out.length>=6)break;
+  }
+  return out;
+}
+
+function applyReleaseData(data){
+  if(!data||!data.version)return;
+  CURRENT_VER=data.version;
+  if(data.apkUrl)APK_URL=data.apkUrl;
+  var sizeText=data.sizeMb?(data.sizeMb+" MB"):"3.2 MB";
+  document.getElementById('stat-ver').textContent=data.version;
+  document.getElementById('stat-size').textContent=sizeText;
+  document.getElementById('dl-label').textContent="ডাউনলোড (v"+data.version+")";
+  document.getElementById('dl-note').textContent="APK ফাইল · "+sizeText+" · অ্যান্ড্রয়েড 8.0 ও তার ওপরে · GitHub রিলিজ থেকে সরাসরি";
+  document.getElementById('wn-ver').textContent="ভার্সন "+data.version;
+  document.getElementById('info-ver').textContent=data.version;
+  document.getElementById('info-size').textContent=sizeText;
+  if(data.publishedDate){
+    document.getElementById('wn-date').textContent=data.publishedDate;
+  }
+  if(data.notes&&data.notes.length){
+    var ul=document.getElementById('wn-list');
+    ul.innerHTML="";
+    data.notes.forEach(function(item){
+      var li=document.createElement('li');
+      li.textContent=item;
+      ul.appendChild(li);
+    });
+  }
+  document.getElementById('live-pill').textContent="v"+data.version+" · লাইভ";
+}
+
+try{
+  var cached=localStorage.getItem(CACHE_KEY);
+  if(cached)applyReleaseData(JSON.parse(cached));
+}catch(e){}
+
+fetch(RELEASE_API,{headers:{Accept:"application/vnd.github+json"}})
+  .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+  .then(function(rel){
+    var ver=(rel.tag_name||"").replace(/^v/i,"").replace(/-\d+$/,"").trim();
+    if(!ver)return;
+    var assets=Array.isArray(rel.assets)?rel.assets:[];
+    var apkAsset=null;
+    for(var i=0;i<assets.length;i++){
+      if(/\.apk$/i.test(assets[i].name||"")){apkAsset=assets[i];break}
+    }
+    var sizeMb=apkAsset&&apkAsset.size?(apkAsset.size/(1024*1024)).toFixed(1):"";
+    var pubDate="";
+    if(rel.published_at){
+      try{
+        pubDate=new Date(rel.published_at).toLocaleDateString('bn-BD',{year:'numeric',month:'short',day:'numeric'});
+      }catch(e){pubDate=rel.published_at.slice(0,10)}
+    }
+    var payload={
+      version:ver,
+      apkUrl:(apkAsset&&apkAsset.browser_download_url)||("https://github.com/"+GITHUB_REPO+"/releases/latest/download/app-release.apk"),
+      sizeMb:sizeMb,
+      publishedDate:pubDate,
+      notes:parseReleaseNotes(rel.body||"")
+    };
+    applyReleaseData(payload);
+    try{localStorage.setItem(CACHE_KEY,JSON.stringify(payload))}catch(e){}
+  })
+  .catch(function(){});
+
 document.getElementById('dl').onclick=function(){
-  if(APK_URL){var a=document.createElement('a');a.href=APK_URL;a.download='MessMate-2.0.16.apk';document.body.appendChild(a);a.click();a.remove();toast('ডাউনলোড শুরু হয়েছে');return}
-  if(!ZIP_B64){toast('APK লিংক এখনো যুক্ত হয়নি');return}
-  (window.claude&&window.claude.use?window.claude.use('downloads'):Promise.resolve(null)).then(function(d){
-    if(!d){toast('এই ভিউতে ডাউনলোড চালু নেই');return}
-    return d.save({filename:'MessMate-2.0.16-apk.zip',data:b64blob(ZIP_B64,'application/zip')}).then(function(){toast('ফাইল সেভ হয়েছে। জিপ খুলে APK ইনস্টল করুন')},function(e){if(e&&e.code!=='declined')toast('ডাউনলোড করা যায়নি')})
-  }).catch(function(){toast('ডাউনলোড করা যায়নি')});
+  var a=document.createElement('a');
+  a.href=APK_URL;
+  a.download='MessMate-'+CURRENT_VER+'.apk';
+  a.rel='noopener';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast('MessMate v'+CURRENT_VER+' ডাউনলোড শুরু হয়েছে');
 };
+
 var shots=[].slice.call(document.querySelectorAll('.shots .shot')),lb=document.getElementById('lb'),trk=document.getElementById('trk'),lbc=document.getElementById('lbc'),cur=0,built=false;
 function build(){if(built)return;built=true;shots.forEach(function(sh){var d=document.createElement('div');d.className='slide';var c=sh.cloneNode(true);c.removeAttribute('tabindex');c.removeAttribute('role');d.appendChild(c);trk.appendChild(d)})}
 function upd(){cur=Math.max(0,Math.min(shots.length-1,Math.round(trk.scrollLeft/trk.clientWidth)));lbc.textContent=(cur+1)+' / '+shots.length}
