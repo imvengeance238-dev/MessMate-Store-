@@ -41,15 +41,7 @@ h1{font:600 30px/1.2 "Hind Siliguri",Roboto,sans-serif;margin:0 0 2px}
 .note{color:var(--muted);font-size:12.5px;margin-top:10px;text-align:center}
 .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 12px;margin:28px 0 4px}
 .shot{flex:none;width:200px;aspect-ratio:9/16;border-radius:16px;scroll-snap-align:start;overflow:hidden;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);cursor:zoom-in;background:#14201d}
-.shot img,.shot video{width:100%;height:100%;object-fit:cover;display:block}
-.shot.video-shot{cursor:pointer;border-color:rgba(127,202,166,.32)}
-.shot.video-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,14,.18) 0%,rgba(10,16,14,.08) 45%,rgba(10,16,14,.62) 100%);pointer-events:none}
-.play-overlay{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
-.play-btn{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#eaf0f6;background:rgba(20,32,29,.58);border:1px solid rgba(127,202,166,.6);box-shadow:0 8px 24px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.28);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);transition:transform .18s ease,background .18s ease}
-.play-btn svg{width:24px;height:24px;margin-left:3px}
-.shot.video-shot:hover .play-btn{transform:scale(1.07);background:rgba(127,202,166,.28)}
-.vid-badge{position:absolute;top:10px;left:10px;z-index:2;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;color:#eaf0f6;background:rgba(20,24,27,.68);border:1px solid rgba(127,202,166,.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);pointer-events:none}
-.vid-dur{position:absolute;bottom:10px;right:10px;z-index:2;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;color:#eaf0f6;background:rgba(14,18,20,.76);border:1px solid rgba(255,255,255,.16);pointer-events:none}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
 section{margin-top:34px}
 h2{font:600 19px/1.3 "Hind Siliguri",Roboto,sans-serif;margin:0 0 12px}
 .about{max-width:700px;margin:0}
@@ -78,9 +70,6 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:8px 20px calc(24px + env(safe-area-inset-bottom,0px))}
 .slide .shot{cursor:default;width:min(86vw,calc((100vh - 150px)*.5625),420px);border-radius:20px;pointer-events:none}
-.slide .shot.video-slide{pointer-events:auto;background:#0e1214;border-color:rgba(127,202,166,.28)}
-.slide .shot.video-slide::after{display:none}
-.slide .shot.video-slide video{object-fit:contain;background:#0b0e10}
 .nav{position:absolute;top:50%;transform:translateY(-50%);display:none}
 .nav.l{left:16px}.nav.r{right:16px}
 @media (hover:hover) and (min-width:700px){.nav{display:grid}}
@@ -108,14 +97,14 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
   </div>
 
   <div class="stats glass">
-    <div class="stat"><b id="stat-ver">2.0.16</b><span>ভার্সন</span></div>
+    <div class="stat"><b id="stat-ver">2.0.66</b><span>ভার্সন</span></div>
     <div class="stat"><b id="stat-size">3.2 MB</b><span>সাইজ</span></div>
     <div class="stat"><b>8.0+</b><span>অ্যান্ড্রয়েড</span></div>
     <div class="stat"><b>APK</b><span>ফাইল ধরন</span></div>
   </div>
 
   <div class="actions">
-    <button class="dl" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span id="dl-label">ডাউনলোড (v2.0.16)</span></button>
+    <button class="dl" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span id="dl-label">ডাউনলোড (v2.0.66)</span></button>
     <div class="note" id="dl-note">APK ফাইল · 3.2 MB · অ্যান্ড্রয়েড 8.0 ও তার ওপরে · GitHub রিলিজ থেকে সরাসরি</div>
   </div>
 
@@ -123,7 +112,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
     <h2>নতুন কী আছে</h2>
     <div class="panel glass">
       <div class="wn-head">
-        <span class="wn-ver" id="wn-ver">ভার্সন 2.0.16</span>
+        <span class="wn-ver" id="wn-ver">ভার্সন 2.0.66</span>
         <span class="wn-date" id="wn-date">সর্বশেষ রিলিজ</span>
       </div>
       <ul class="wn-list" id="wn-list">
@@ -134,19 +123,12 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
     </div>
   </section>
 
-  <div class="shots" aria-label="প্রোমো ভিডিও ও স্ক্রিনশট" tabindex="0">
-    <div class="shot video-shot" data-type="video" data-src="promo.mp4" data-poster="promo-poster.jpg">
-      <img src="promo-poster.jpg" alt="MessMate প্রোমো ভিডিও প্রিভিউ" width="540" height="960">
-      <span class="vid-badge">▶ প্রোমো ভিডিও</span>
-      <span class="play-overlay" aria-hidden="true"><span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-      <span class="vid-dur">1:46</span>
-    </div>
-    <div class="shot"><img src="home.png" alt="হোম ওভারভিউ: পুরো মাসের হিসাব এক স্ক্রিনে" width="540" height="960"></div>
-    <div class="shot"><img src="meal.png" alt="ডেইলি মিল: এক ট্যাপে স্মার্ট মিল কন্ট্রোল" width="540" height="960"></div>
-    <div class="shot"><img src="market.png" alt="বাজার ট্র্যাকার: স্বচ্ছ ও ফিল্টারযোগ্য বাজার হিসাব" width="540" height="960"></div>
-    <div class="shot"><img src="billing.png" alt="অটো বিলিং: এক ক্লিকেই অটোমেটেড বিলিং" width="540" height="960"></div>
-    <div class="shot"><img src="chat.png" alt="মেস চ্যাট: রিয়েল-টাইম প্রাইভেট মেস চ্যাট" width="540" height="960"></div>
-    <div class="shot"><img src="ai-mate.png" alt="AI Mate: কথা বলেই অ্যাপ কন্ট্রোল" width="540" height="960"></div>
+  <div class="shots" aria-label="স্ক্রিনশট" tabindex="0">
+    <div class="shot"><img src="home.jpg" alt="হোম স্ক্রিন: পুরো মাসের কুইক ওভারভিউ" width="540" height="960"></div>
+    <div class="shot"><img src="meal.jpg" alt="স্মার্ট ডেইলি মিল ম্যানেজমেন্ট" width="540" height="960"></div>
+    <div class="shot"><img src="market.jpg" alt="স্বচ্ছ ও ফিল্টারযোগ্য বাজার হিসাব" width="540" height="960"></div>
+    <div class="shot"><img src="billing.jpg" alt="অটোমেটেড মান্থ-এন্ড বিলিং" width="540" height="960"></div>
+    <div class="shot"><img src="chat.jpg" alt="পার্সোনালাইজড মেস চ্যাট" width="540" height="960"></div>
   </div>
 
   <section>
@@ -172,7 +154,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
     <div class="panel glass">
       <dl>
         <dt>অ্যাপের নাম</dt><dd>MessMate</dd>
-        <dt>সর্বশেষ ভার্সন</dt><dd id="info-ver">2.0.16</dd>
+        <dt>সর্বশেষ ভার্সন</dt><dd id="info-ver">2.0.66</dd>
         <dt>প্যাকেজ</dt><dd>com.messmate.ai</dd>
         <dt>ন্যূনতম অ্যান্ড্রয়েড</dt><dd>8.0 (API 26)</dd>
         <dt>সাইজ</dt><dd id="info-size">3.2 MB</dd>
@@ -186,7 +168,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
 </main>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="স্ক্রিনশট">
-  <div class="lbbar"><span id="lbc">1 / 7</span><button class="lbbtn" id="lbx" aria-label="বন্ধ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="lbbar"><span id="lbc">1 / 5</span><button class="lbbtn" id="lbx" aria-label="বন্ধ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="track" id="trk"></div>
   <button class="lbbtn nav l" id="lbp" aria-label="আগেরটা"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="lbbtn nav r" id="lbn" aria-label="পরেরটা"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -196,8 +178,9 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
 var GITHUB_REPO="imvengeance238-dev/MessMet-";
 var RELEASE_API="https://api.github.com/repos/"+GITHUB_REPO+"/releases/latest";
 var APK_URL="https://github.com/"+GITHUB_REPO+"/releases/latest/download/app-release.apk";
-var CURRENT_VER="2.0.16";
-var CACHE_KEY="messmate_store_release_v1";
+var CURRENT_VER="2.0.66";
+var CACHE_KEY="messmate_store_release_v2";
+var RELEASES_LIST_API="https://api.github.com/repos/"+GITHUB_REPO+"/releases?per_page=10";
 
 var t=document.getElementById('toast'),tm;
 function toast(m){t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},3200)}
@@ -247,39 +230,81 @@ function applyReleaseData(data){
   document.getElementById('live-pill').textContent="v"+data.version+" · লাইভ";
 }
 
+function buildPayload(rel){
+  if(!rel)return null;
+  var ver=(rel.tag_name||rel.name||"").replace(/^v/i,"").replace(/-\d+$/,"").trim();
+  if(!ver)return null;
+  var assets=Array.isArray(rel.assets)?rel.assets:[];
+  var apkAsset=null;
+  for(var i=0;i<assets.length;i++){
+    if(/\.apk$/i.test(assets[i].name||"")){apkAsset=assets[i];break}
+  }
+  var sizeMb=apkAsset&&apkAsset.size?(apkAsset.size/(1024*1024)).toFixed(1):"";
+  var pubDate="";
+  if(rel.published_at){
+    try{
+      pubDate=new Date(rel.published_at).toLocaleDateString('bn-BD',{year:'numeric',month:'short',day:'numeric'});
+    }catch(e){pubDate=rel.published_at.slice(0,10)}
+  }
+  return {
+    version:ver,
+    apkUrl:(apkAsset&&apkAsset.browser_download_url)||("https://github.com/"+GITHUB_REPO+"/releases/latest/download/app-release.apk"),
+    sizeMb:sizeMb,
+    publishedDate:pubDate,
+    notes:parseReleaseNotes(rel.body||""),
+    hasApk:!!apkAsset
+  };
+}
+
 try{
+  localStorage.removeItem("messmate_store_release_v1");
   var cached=localStorage.getItem(CACHE_KEY);
   if(cached)applyReleaseData(JSON.parse(cached));
 }catch(e){}
 
-fetch(RELEASE_API,{headers:{Accept:"application/vnd.github+json"}})
-  .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+function fetchJsonNoCache(url){
+  var sep=url.indexOf('?')===-1?'?':'&';
+  return fetch(url+sep+"t="+Date.now(),{
+    cache:"no-store",
+    headers:{Accept:"application/vnd.github+json"}
+  }).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.json();
+  });
+}
+
+function fetchLatestFromList(){
+  return fetchJsonNoCache(RELEASES_LIST_API).then(function(list){
+    if(!Array.isArray(list)||!list.length)return null;
+    var best=null;
+    for(var i=0;i<list.length;i++){
+      var rel=list[i];
+      if(!rel||rel.draft)continue;
+      var p=buildPayload(rel);
+      if(p&&p.hasApk){best=p;break}
+      if(!best&&p)best=p;
+    }
+    return best;
+  });
+}
+
+fetchJsonNoCache(RELEASE_API)
   .then(function(rel){
-    var ver=(rel.tag_name||"").replace(/^v/i,"").replace(/-\d+$/,"").trim();
-    if(!ver)return;
-    var assets=Array.isArray(rel.assets)?rel.assets:[];
-    var apkAsset=null;
-    for(var i=0;i<assets.length;i++){
-      if(/\.apk$/i.test(assets[i].name||"")){apkAsset=assets[i];break}
-    }
-    var sizeMb=apkAsset&&apkAsset.size?(apkAsset.size/(1024*1024)).toFixed(1):"";
-    var pubDate="";
-    if(rel.published_at){
-      try{
-        pubDate=new Date(rel.published_at).toLocaleDateString('bn-BD',{year:'numeric',month:'short',day:'numeric'});
-      }catch(e){pubDate=rel.published_at.slice(0,10)}
-    }
-    var payload={
-      version:ver,
-      apkUrl:(apkAsset&&apkAsset.browser_download_url)||("https://github.com/"+GITHUB_REPO+"/releases/latest/download/app-release.apk"),
-      sizeMb:sizeMb,
-      publishedDate:pubDate,
-      notes:parseReleaseNotes(rel.body||"")
-    };
+    var p=buildPayload(rel);
+    if(p&&p.hasApk)return p;
+    return fetchLatestFromList().then(function(fromList){return fromList||p});
+  })
+  .catch(function(){
+    return fetchLatestFromList();
+  })
+  .then(function(payload){
+    if(!payload)return;
     applyReleaseData(payload);
     try{localStorage.setItem(CACHE_KEY,JSON.stringify(payload))}catch(e){}
   })
-  .catch(function(){});
+  .catch(function(err){
+    try{console.warn("MessMate Store release sync failed:",err)}catch(e){}
+  });
 
 document.getElementById('dl').onclick=function(){
   var a=document.createElement('a');
@@ -292,14 +317,13 @@ document.getElementById('dl').onclick=function(){
   toast('MessMate v'+CURRENT_VER+' ডাউনলোড শুরু হয়েছে');
 };
 
-var shots=[].slice.call(document.querySelectorAll('.shots .shot')),lb=document.getElementById('lb'),trk=document.getElementById('trk'),lbc=document.getElementById('lbc'),cur=0,built=false,lbVideo=null;
-function pauseVid(){if(lbVideo&&!lbVideo.paused){try{lbVideo.pause()}catch(e){}}}
-function build(){if(built)return;built=true;shots.forEach(function(sh){var d=document.createElement('div');d.className='slide';if(sh.getAttribute('data-type')==='video'){var wrap=document.createElement('div');wrap.className='shot video-slide';var v=document.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.poster=sh.getAttribute('data-poster')||'';var src=document.createElement('source');src.src=sh.getAttribute('data-src')||'';src.type='video/mp4';v.appendChild(src);wrap.appendChild(v);d.appendChild(wrap);lbVideo=v}else{var c=sh.cloneNode(true);c.removeAttribute('tabindex');c.removeAttribute('role');d.appendChild(c)}trk.appendChild(d)})}
-function upd(){if(!trk.clientWidth)return;cur=Math.max(0,Math.min(shots.length-1,Math.round(trk.scrollLeft/trk.clientWidth)));var isVid=shots[cur].getAttribute('data-type')==='video';lbc.textContent=(isVid?'ভিডিও · ':'')+(cur+1)+' / '+shots.length;if(!isVid)pauseVid()}
+var shots=[].slice.call(document.querySelectorAll('.shots .shot')),lb=document.getElementById('lb'),trk=document.getElementById('trk'),lbc=document.getElementById('lbc'),cur=0,built=false;
+function build(){if(built)return;built=true;shots.forEach(function(sh){var d=document.createElement('div');d.className='slide';var c=sh.cloneNode(true);c.removeAttribute('tabindex');c.removeAttribute('role');d.appendChild(c);trk.appendChild(d)})}
+function upd(){cur=Math.max(0,Math.min(shots.length-1,Math.round(trk.scrollLeft/trk.clientWidth)));lbc.textContent=(cur+1)+' / '+shots.length}
 function go(i){i=Math.max(0,Math.min(shots.length-1,i));trk.scrollTo({left:i*trk.clientWidth,behavior:'smooth'})}
-function openLb(i){build();lb.classList.add('on');document.body.style.overflow='hidden';trk.scrollLeft=i*trk.clientWidth;upd();if(shots[i].getAttribute('data-type')==='video'&&lbVideo){try{lbVideo.play().catch(function(){})}catch(e){}}document.getElementById('lbx').focus()}
-function closeLb(){pauseVid();lb.classList.remove('on');document.body.style.overflow=''}
-shots.forEach(function(sh,i){sh.setAttribute('role','button');sh.setAttribute('tabindex','0');sh.setAttribute('aria-label',sh.getAttribute('data-type')==='video'?'প্রোমো ভিডিও চালান':'স্ক্রিনশট '+i+' খুলুন');sh.onclick=function(){openLb(i)};sh.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(i)}}});
+function openLb(i){build();lb.classList.add('on');document.body.style.overflow='hidden';trk.scrollLeft=i*trk.clientWidth;upd();document.getElementById('lbx').focus()}
+function closeLb(){lb.classList.remove('on');document.body.style.overflow=''}
+shots.forEach(function(sh,i){sh.setAttribute('role','button');sh.setAttribute('tabindex','0');sh.setAttribute('aria-label','স্ক্রিনশট '+(i+1)+' খুলুন');sh.onclick=function(){openLb(i)};sh.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(i)}}});
 trk.addEventListener('scroll',upd,{passive:true});
 trk.onclick=function(e){if(e.target.classList.contains('slide')||e.target===trk)closeLb()};
 document.getElementById('lbx').onclick=closeLb;
